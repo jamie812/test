@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Pack — Talent Acquisition Manager at First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #1a1a1a;
+  --ink-light: #4a4a4a;
+  --ink-muted: #8a8a8a;
+  --surface: #fafaf9;
+  --surface-warm: #f5f4f0;
+  --surface-card: #ffffff;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --accent-hover: #1d4ed8;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.03);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.03);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* --- HERO --- */
+.hero {
+  position: relative;
+  padding: 100px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, var(--surface) 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.hero-badge .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+}
+
+.hero h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 640px;
+  margin: 0 auto 20px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.35s;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--ink-light);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.5s;
+}
+
+/* --- NAV TABS --- */
+.nav-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,250,249,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow var(--transition);
+}
+
+.nav-wrapper.scrolled {
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-tab:hover {
+  color: var(--ink-light);
+  background: var(--surface-warm);
+}
+
+.nav-tab.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* --- MAIN CONTENT --- */
+.main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 56px 24px 120px;
+}
+
+.section {
+  display: none;
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.section.active {
+  display: block;
+}
+
+/* --- SECTION HEADERS --- */
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.section-intro {
+  font-size: 16px;
+  color: var(--ink-light);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+/* --- CARDS --- */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 16px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: #d4d2cd;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.card p, .card li {
+  color: var(--ink-light);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card ul li {
+  padding: 8px 0;
+  padding-left: 20px;
+  position: relative;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card ul li:last-child { border-bottom: none; }
+
+.card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+/* --- ROLE OVERVIEW --- */
+.role-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.role-meta-item {
+  background: var(--surface-warm);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  transition: all var(--transition);
+}
+
+.role-meta-item:hover { background: #efede8; }
+
+.role-meta-item .label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.role-meta-item .value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* --- TIMELINE --- */
+.timeline {
+  position: relative;
+  padding-left: 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  margin-bottom: 0;
+  position: relative;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 32px;
+}
+
+.timeline-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all var(--transition);
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-item:hover .timeline-number {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 8px;
+}
+
+.timeline-item:last-child .timeline-line { display: none; }
+
+.timeline-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 28px 24px;
+  margin: 16px 0;
+  transition: all var(--transition);
+}
+
+.timeline-card:hover {
+  border-color: #d4d2cd;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.timeline-meta span {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.timeline-meta .icon {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.timeline-card p {
+  font-size: 14.5px;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+/* --- TEAM CARDS --- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.team-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.team-card:hover {
+  border-color: #d4d2cd;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.team-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 26px;
+  color: white;
+  font-weight: 400;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 -4px 12px rgba(0,0,0,0.1);
+}
+
+.team-card h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.team-card .role {
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.team-card .bio {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+/* --- ACCORDION (FAQs) --- */
+.accordion-item {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.accordion-item:hover {
+  border-color: #d4d2cd;
+}
+
+.accordion-trigger {
+  width: 100%;
+  padding: 22px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  transition: all var(--transition);
+}
+
+.accordion-trigger:hover { background: var(--surface-warm); }
+
+.accordion-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--ink-muted);
+  transition: all var(--transition);
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.accordion-item.open .accordion-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: rotate(45deg);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-body-inner {
+  padding: 0 28px 24px;
+  font-size: 14.5px;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+/* --- PREPARE TIPS --- */
+.tip-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 14px;
+  transition: all var(--transition);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tip-card:hover {
+  border-color: #d4d2cd;
+  box-shadow: var(--shadow-sm);
+}
+
+.tip-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: all var(--transition);
+}
+
+.tip-card:hover .tip-icon {
+  background: var(--accent-soft);
+}
+
+.tip-card h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.tip-card p {
+  font-size: 14.5px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* --- ABOUT SECTION --- */
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.value-item {
+  background: var(--surface-warm);
+  border-radius: var(--radius-sm);
+  padding: 22px;
+  transition: all var(--transition);
+}
+
+.value-item:hover {
+  background: #efede8;
+  transform: translateY(-1px);
+}
+
+.value-item h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.value-item p {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+/* --- FOOTER --- */
+.footer {
+  text-align: center;
+  padding: 48px 24px 64px;
+  border-top: 1px solid var(--border-light);
+}
+
+.footer p {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.footer a:hover { color: var(--accent-hover); }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 640px) {
+  .hero { padding: 72px 20px 56px; }
+  .main { padding: 36px 16px 80px; }
+  .card { padding: 24px; }
+  .timeline-item { grid-template-columns: 44px 1fr; gap: 16px; }
+  .timeline-card { padding: 22px 20px; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .team-card { padding: 22px 16px; }
+  .tip-card { grid-template-columns: 1fr; }
+  .tip-icon { display: none; }
+  .role-meta { grid-template-columns: 1fr 1fr; }
+}
+
+/* Stagger animations for cards */
+.card:nth-child(1), .timeline-item:nth-child(1), .team-card:nth-child(1), .tip-card:nth-child(1), .accordion-item:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2), .timeline-item:nth-child(2), .team-card:nth-child(2), .tip-card:nth-child(2), .accordion-item:nth-child(2) { animation-delay: 0.05s; }
+.card:nth-child(3), .timeline-item:nth-child(3), .team-card:nth-child(3), .tip-card:nth-child(3), .accordion-item:nth-child(3) { animation-delay: 0.1s; }
+.card:nth-child(4), .timeline-item:nth-child(4), .team-card:nth-child(4), .tip-card:nth-child(4), .accordion-item:nth-child(4) { animation-delay: 0.15s; }
+.card:nth-child(5), .timeline-item:nth-child(5), .tip-card:nth-child(5), .accordion-item:nth-child(5) { animation-delay: 0.2s; }
+.card:nth-child(6), .accordion-item:nth-child(6) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Your Interview Pack
+  </div>
+  <h1>Talent Acquisition Manager at <em>First</em></h1>
+  <p class="hero-sub">Everything you need to feel prepared, confident, and genuinely excited about what's ahead.</p>
+</section>
+
+<!-- NAV -->
+<nav class="nav-wrapper" id="nav">
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-tab="role">Role Overview</button>
+    <button class="nav-tab" data-tab="process">Interview Process</button>
+    <button class="nav-tab" data-tab="team">Meet the Team</button>
+    <button class="nav-tab" data-tab="about">About First</button>
+    <button class="nav-tab" data-tab="prepare">How to Prepare</button>
+    <button class="nav-tab" data-tab="faq">FAQs</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ROLE OVERVIEW -->
+  <div class="section active" id="role">
+    <div class="section-header">
+      <div class="section-label">Role Overview</div>
+      <h2 class="section-title">What this role is all about</h2>
+      <p class="section-intro">You'll be our first dedicated Talent Acquisition hire, owning the full hiring function as we scale from 5 to 25 and beyond.</p>
+    </div>
+
+    <div class="role-meta">
+      <div class="role-meta-item">
+        <div class="label">Location</div>
+        <div class="value">London (Hybrid)</div>
+      </div>
+      <div class="role-meta-item">
+        <div class="label">Type</div>
+        <div class="value">Full-time</div>
+      </div>
+      <div class="role-meta-item">
+        <div class="label">Reports to</div>
+        <div class="value">Jamie, Founder</div>
+      </div>
+      <div class="role-meta-item">
+        <div class="label">Salary</div>
+        <div class="value">£55k — £70k</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Role</div>
+      <p>This isn't a "post and pray" role. You'll be building the entire talent function from scratch at an AI-native recruitment technology company. That means sourcing, process design, employer branding, candidate experience, hiring manager coaching, and making sure every person who interacts with First — whether they get the job or not — walks away impressed.</p>
+      <br>
+      <p>You'll have real ownership and a direct line to the founder. If you've been waiting for a role where you can actually shape things rather than follow a playbook, this is it.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Key Responsibilities</div>
+      <ul>
+        <li>Own end-to-end hiring across all roles: sourcing, screening, coordination, offer management</li>
+        <li>Design and iterate on interview processes that are rigorous, fair, and genuinely candidate-friendly</li>
+        <li>Build First's employer brand — we want the best people in rec tech to know who we are</li>
+        <li>Partner with hiring managers to define what "great" looks like for every role</li>
+        <li>Use data to improve hiring speed, quality, and candidate experience at every stage</li>
+        <li>Be a culture carrier — help us protect what makes First special as we grow</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-label">What success looks like — first 6 months</div>
+      <ul>
+        <li><strong>Month 1–2:</strong> Fully embedded. You understand the product, the team, and what we're building. You've audited our current hiring process and know what needs to change.</li>
+        <li><strong>Month 3–4:</strong> You've made 2–3 hires that raise the bar. Our interview process has structure, consistency, and a candidate experience that people actually remark on.</li>
+        <li><strong>Month 5–6:</strong> The talent pipeline is proactive, not reactive. You're sourcing ahead of demand. Hiring managers trust you as a genuine partner, not just a coordinator.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- INTERVIEW PROCESS -->
+  <div class="section" id="process">
+    <div class="section-header">
+      <div class="section-label">Interview Process</div>
+      <h2 class="section-title">What to expect, step by step</h2>
+      <p class="section-intro">We've designed this to be thorough but respectful of your time. The whole process typically takes 2–3 weeks.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-number">1</div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-card">
+          <h3>Intro Call</h3>
+          <div class="timeline-meta">
+            <span><span class="icon">⏱</span> 30 minutes</span>
+            <span><span class="icon">👤</span> Jamie (Founder)</span>
+            <span><span class="icon">📍</span> Video call</span>
+          </div>
+          <p>A relaxed, two-way conversation. We'll share more about First, the role, and where we're headed. You'll have plenty of space to ask questions. No trick questions, no pressure — just a genuine chat to see if there's mutual fit.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-number">2</div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-card">
+          <h3>Deep Dive Interview</h3>
+          <div class="timeline-meta">
+            <span><span class="icon">⏱</span> 60 minutes</span>
+            <span><span class="icon">👤</span> Jamie + Danny</span>
+            <span><span class="icon">📍</span> Video call</span>
+          </div>
+          <p>We'll dig into your experience, how you think about talent acquisition, and how you've handled real situations. Expect questions around sourcing strategy, process design, stakeholder management, and candidate experience. We're looking for someone who's opinionated about how hiring should be done — and can back it up.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-number">3</div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-card">
+          <h3>Practical Task</h3>
+          <div class="timeline-meta">
+            <span><span class="icon">⏱</span> Take-home (2–3 hours max)</span>
+            <span><span class="icon">📍</span> Async</span>
+          </div>
+          <p>A realistic scenario based on an actual challenge we're facing. We'll ask you to outline how you'd approach it — no right answers, just a window into your thinking. We respect your time, so this is scoped tightly and we're happy to discuss the time commitment upfront.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-number">4</div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-card">
+          <h3>Task Review + Culture Chat</h3>
+          <div class="timeline-meta">
+            <span><span class="icon">⏱</span> 45 minutes</span>
+            <span><span class="icon">👤</span> Jamie + team member</span>
+            <span><span class="icon">📍</span> In person or video</span>
+          </div>
+          <p>We'll walk through your task together — less of a presentation, more of a working conversation. Then we'll talk about what kind of environment you thrive in, what matters to you, and how we work as a team. This is as much for you as it is for us.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-number">5</div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-card">
+          <h3>Offer & References</h3>
+          <div class="timeline-meta">
+            <span><span class="icon">⏱</span> 1–2 days</span>
+            <span><span class="icon">📍</span> Phone / email</span>
+          </div>
+          <p>If it's a yes from both sides, we move quickly. We'll talk through the offer in detail, answer any remaining questions, and take up references. No ghosting, no drawn-out silence — you'll always know where you stand.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEET THE TEAM -->
+  <div class="section" id="team">
+    <div class="section-header">
+      <div class="section-label">Meet the Team</div>
+      <h2 class="section-title">The people you'll be working with</h2>
+      <p class="section-intro">We're a small, tight-knit team. Everyone wears multiple hats and genuinely cares about what we're building.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #2563eb, #1e40af);">J</div>
+        <h3>Jamie</h3>
+        <div class="role">Founder</div>
+        <p class="bio">8 years in recruitment across agency, in-house, and rec tech. Built First to fix how companies screen candidates. You'll work closely with Jamie on hiring strategy and priorities.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #059669, #047857);">D</div>
+        <h3>Danny</h3>
+        <div class="role">Customer Success</div>
+        <p class="bio">The voice of the customer internally. Danny makes sure our clients get real value from First and feeds insights back to the team. Deeply empathetic, sharp on detail.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #d97706, #b45309);">L</div>
+        <h3>Luke</h3>
+        <div class="role">Engineering</div>
+        <p class="bio">Full-stack engineer building the core product. Pragmatic, fast-moving, and obsessed with shipping things that actually work. Loves a good product debate.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">O</div>
+        <h3>Orsi</h3>
+        <div class="role">Operations</div>
+        <p class="bio">Keeps the engine running. Orsi manages the operational side of things so the rest of the team can focus on building and selling. Calm under pressure, unbelievably organised.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT FIRST -->
+  <div class="section" id="about">
+    <div class="section-header">
+      <div class="section-label">About First</div>
+      <h2 class="section-title">What we're building and why</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Short Version</div>
+      <p>First is an AI candidate screening platform. We help talent teams screen candidates faster and more consistently, without sacrificing quality or candidate experience. Think of us as the layer between "CV received" and "interview booked" — making that part smarter, faster, and fairer.</p>
+      <br>
+      <p>We're bootstrapped, profitable, and growing. No VC pressure, no vanity metrics. Just a small team building something genuinely useful for recruiters.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Mission</div>
+      <p>Hiring is broken in ways that hurt both companies and candidates. Recruiters are buried in volume. Candidates get ghosted. Good people slip through the cracks because nobody had time to look properly. We're building the tools that fix that — starting with screening, and expanding from there.</p>
+    </div>
+
+    <div class="about-values">
+      <div class="value-item">
+        <h4>Build in the open</h4>
+        <p>We share what we're learning, what's working, and what isn't. Transparency isn't a value statement here — it's how we operate.</p>
+      </div>
+      <div class="value-item">
+        <h4>Candidate experience matters</h4>
+        <p>If our product makes hiring worse for candidates, we've failed. Every feature gets tested against this.</p>
+      </div>
+      <div class="value-item">
+        <h4>Stay scrappy</h4>
+        <p>We're 5 people. We move fast, make decisions quickly, and don't hide behind process. If you need 12 approval layers, this isn't the place.</p>
+      </div>
+      <div class="value-item">
+        <h4>Strong opinions, loosely held</h4>
+        <p>We want people who think deeply and argue well — then change their mind when the evidence says so.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PREPARE -->
+  <div class="section" id="prepare">
+    <div class="section-header">
+      <div class="section-label">How to Prepare</div>
+      <h2 class="section-title">Practical advice, not platitudes</h2>
+      <p class="section-intro">We want you to do well. Here's what will actually help.</p>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div>
+        <h3>Understand what First actually does</h3>
+        <p>Spend 15 minutes on our website and LinkedIn. Understand the product, who uses it, and the problem it solves. You don't need to be an expert — but showing you've done the homework goes a long way.</p>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div>
+        <h3>Think about your "how", not just your "what"</h3>
+        <p>We'll ask about real situations you've handled. What we care about most is your reasoning — why you made the choices you made, what you'd do differently now, and how you think about trade-offs. Come with specific examples ready.</p>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🏗️</div>
+      <div>
+        <h3>Have a point of view on hiring</h3>
+        <p>What does a great interview process look like? What do most companies get wrong about candidate experience? How should a startup approach hiring differently from a big company? We love opinionated people — as long as those opinions are grounded in experience.</p>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🤝</div>
+      <div>
+        <h3>Ask us hard questions</h3>
+        <p>This is a two-way process. We expect you to be evaluating us too. Ask about our challenges, our failures, where we're weak. The best candidates always do — and it helps you make a better decision.</p>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">⚡</div>
+      <div>
+        <h3>Be yourself, genuinely</h3>
+        <p>We're not looking for rehearsed answers or corporate polish. We want to know how you actually think, what you're genuinely passionate about, and whether we'd enjoy working together every day. Relax. Be real. That's what works here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQS -->
+  <div class="section" id="faq">
+    <div class="section-header">
+      <div class="section-label">FAQs</div>
+      <h2 class="section-title">The questions you're probably thinking</h2>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        What's the working setup — remote, hybrid, in-office?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Hybrid. We work from a co-working space in London 2–3 days a week, and remotely the rest. We're flexible on which days — it's about being together when it matters, not tracking attendance. For this role, some in-person time is important for building relationships with the team.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        What's the dress code?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Whatever you're comfortable in. Seriously. For the interview, just wear what you'd wear on a normal working day. We're a startup — nobody here owns a suit.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        How quickly will I hear back after each stage?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Within 2–3 working days, always. Usually faster. We know how frustrating radio silence is (we're a recruitment company — we have no excuse). If there's a delay for any reason, we'll let you know proactively.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        What tools and tech stack does the team use?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Slack for communication, Linear for project management, Notion for docs, and our own platform for screening (naturally). For talent specifically, we're open to you bringing your preferred tools — we want you to set the standard here, not inherit a half-built Trello board.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        Is there a probation period?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Yes, 3 months. But we see it as a mutual trial — it's as much about you deciding we're the right fit as the other way around. We'll set clear goals together and check in regularly so there are no surprises.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        What are the benefits?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">25 days holiday + bank holidays, flexible working hours, equipment budget for your setup, learning and development budget, and pension. We're a small team so the biggest perk is genuine ownership and impact — you'll shape things here in a way that's not possible at a bigger company.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger">
+        Can I use AI tools in the practical task?
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">Yes. We're an AI company — it would be a bit odd to ban it. Use whatever tools you'd normally use. What matters is the quality of your thinking, not whether you typed every word yourself. Just be ready to discuss your approach.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Questions before your interview? Drop us a line.</p>
+  <p><a href="mailto:jamie@firstscreening.com">jamie@firstscreening.com</a></p>
+</footer>
+
+<script>
+// Tab navigation
+const tabs = document.querySelectorAll('.nav-tab');
+const sections = document.querySelectorAll('.section');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    
+    sections.forEach(s => {
+      s.classList.remove('active');
+      s.style.animation = 'none';
+    });
+    
+    const activeSection = document.getElementById(target);
+    activeSection.classList.add('active');
+    // Restart animation
+    void activeSection.offsetWidth;
+    activeSection.style.animation = 'fadeIn 0.4s ease forwards';
+    
+    // Scroll to top of content
+    window.scrollTo({ top: document.getElementById('nav').offsetTop, behavior: 'smooth' });
+  });
+});
+
+// Sticky nav shadow
+const nav = document.getElementById('nav');
+const observer = new IntersectionObserver(
+  ([e]) => nav.classList.toggle('scrolled', !e.isIntersecting),
+  { threshold: [1], rootMargin: '-1px 0px 0px 0px' }
+);
+observer.observe(nav);
+
+// FAQ accordion
+document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const item = trigger.parentElement;
+    const body = item.querySelector('.accordion-body');
+    const isOpen = item.classList.contains('open');
+    
+    // Close all
+    document.querySelectorAll('.accordion-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.accordion-body').style.maxHeight = '0';
+    });
+    
+    // Open clicked (if it wasn't already open)
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+});
+
+// Scroll-triggered animations
+const animateOnScroll = () => {
+  const elements = document.querySelectorAll('.card, .timeline-item, .team-card, .tip-card, .accordion-item, .value-item');
+  elements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }
+  });
+};
+
+// Set initial states for scroll animation
+document.querySelectorAll('.card, .timeline-item, .team-card, .tip-card, .accordion-item, .value-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(12px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease';
+});
+
+window.addEventListener('scroll', animateOnScroll);
+window.addEventListener('load', animateOnScroll);
+</script>
+
+</body>
+</html>
